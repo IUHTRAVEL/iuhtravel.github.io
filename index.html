@@ -99,6 +99,11 @@ nav.links a:hover{background:var(--chip)}
 nav.links a[aria-current="page"]{background:var(--chip)}
 .navcta{background:var(--pine);color:#fff !important}
 @media(prefers-color-scheme:dark){.navcta{background:var(--gold);color:#1a1405 !important}}
+/* CUSTOMER SUPPORT — red alert, continuous blink/pulse */
+nav.links a.support-alert{background:#e10600;color:#fff !important;font-weight:800;box-shadow:0 0 0 0 rgba(225,6,0,.55);animation:supportBlink 1.15s ease-in-out infinite}
+nav.links a.support-alert:hover{background:#ff1e12}
+@keyframes supportBlink{0%,100%{background:#e10600;box-shadow:0 0 0 0 rgba(225,6,0,.55);transform:scale(1)}50%{background:#ff2417;box-shadow:0 0 0 10px rgba(225,6,0,0);transform:scale(1.06)}}
+@media (prefers-reduced-motion: reduce){nav.links a.support-alert{animation:none}}
 @media(max-width:640px){ nav.links a{padding:8px 9px;font-size:.85rem} .brand small{display:none} }
 
 /* VIEWS */
@@ -359,7 +364,7 @@ footer a{font-weight:700}
     <span><b>IUH Travel</b><small>Switzerland · Pakistan</small></span>
   </a>
   <nav class="links" aria-label="Main">
-    <a href="#/home" data-nav="home">Home</a><a href="#/home" data-nav="destinations" data-scrollto="destinations">Destinations</a><a href="#/guides" data-nav="guides">Travel Guides</a><a href="#/home" data-nav="about" data-scrollto="about">About</a><a href="#/home" data-scrollto="contact">Customer Support</a><a href="#/home" data-nav="contact" data-scrollto="contact" class="navcta">Contact</a>
+    <a href="#/home" data-nav="home">Home</a><a href="#/home" data-nav="destinations" data-scrollto="destinations">Destinations</a><a href="#/guides" data-nav="guides">Travel Guides</a><a href="#/home" data-nav="about" data-scrollto="about">About</a><a href="#/home" data-scrollto="contact" class="support-alert">Customer Support</a><a href="#/home" data-nav="contact" data-scrollto="contact" class="navcta">Contact</a>
   </nav>
 </div></header>
 
