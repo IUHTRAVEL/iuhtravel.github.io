@@ -313,6 +313,42 @@ footer a{font-weight:700}
 .pagehead{padding:44px 0 0;max-width:780px}
 .pagehead h1{font-size:clamp(2.1rem,5vw,3.2rem);font-weight:800;margin:10px 0 12px}
 .pagehead p{color:var(--muted);font-size:1.08rem;margin:0}
+
+/* SCROLL REVEAL — sections & pictures ease in as they enter the screen */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1 !important;transform:none !important;transition:none !important}}
+
+/* VOICE SUPPORT AGENT */
+.voice-cta{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--pine);color:#eaf2ec;border-radius:var(--radius);padding:24px 26px;margin-bottom:26px}
+.voice-cta .vic{width:52px;height:52px;flex:none;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.voice-cta h3{color:#fff;font-size:1.35rem;margin-bottom:4px}
+.voice-cta p{margin:0;color:#dcebe1;max-width:54ch;font-size:.97rem}
+.voice-cta .vopen{margin-left:auto;background:var(--red);color:#fff;border:none;font:inherit;font-weight:800;padding:13px 22px;border-radius:12px;cursor:pointer;display:inline-flex;gap:9px;align-items:center}
+.voice-fab{position:fixed;right:18px;bottom:18px;z-index:80;background:var(--red);color:#fff;border:none;font:inherit;font-weight:800;padding:13px 20px;border-radius:99px;cursor:pointer;display:inline-flex;gap:9px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.voice-panel{position:fixed;right:18px;bottom:18px;z-index:90;width:min(392px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 36px));background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.voice-panel[hidden]{display:none}
+.vp-head{background:var(--pine);color:#fff;padding:15px 18px;display:flex;align-items:center;gap:11px}
+.vp-head strong{font-family:"Playfair Display",serif;font-size:1.08rem;display:block;line-height:1.15}
+.vp-head small{display:block;color:#cfe3d6;font-size:.76rem;font-weight:700}
+.vp-close{margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;width:34px;height:34px;min-height:34px;border-radius:50%;cursor:pointer;font-size:.95rem;line-height:1;flex:none}
+.vmsgs{padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;flex:1}
+.vmsg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:.94rem;line-height:1.5;white-space:pre-line}
+.vmsg.bot{background:var(--surface2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
+.vmsg.user{background:var(--pine);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+@media(prefers-color-scheme:dark){.vmsg.user{background:var(--gold);color:#1a1405}}
+.vchips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px}
+.vchip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:99px;cursor:pointer;min-height:2rem}
+.vrow{display:flex;gap:9px;padding:12px 16px 6px;border-top:1px solid var(--line);align-items:center}
+.vrow input{flex:1;min-width:0}
+.vmic{flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;background:var(--red);color:#fff;border:none;cursor:pointer;display:grid;place-items:center}
+.vmic.listening{animation:vpulse 1.2s ease-in-out infinite}
+@keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(213,43,30,.45)}50%{box-shadow:0 0 0 12px rgba(213,43,30,0)}}
+@media (prefers-reduced-motion: reduce){.vmic.listening{animation:none}}
+.vsend{flex:none;background:var(--pine);color:#fff;border:none;font:inherit;font-weight:800;padding:12px 16px;border-radius:11px;cursor:pointer}
+@media(prefers-color-scheme:dark){.vsend{background:var(--gold);color:#1a1405}}
+.vnote{margin:0;padding:4px 16px 14px;font-size:.8rem;color:var(--muted);min-height:1.25em}
+@media(max-width:640px){.voice-panel{right:12px;left:12px;width:auto;bottom:12px}.voice-fab{right:12px;bottom:12px}.voice-cta .vopen{margin-left:0}}
 </style>
 </head>
 <body>
@@ -571,7 +607,15 @@ footer a{font-weight:700}
   <div class="sec-head">
     <p class="kicker">Contact</p>
     <h2>Ask us about your trip</h2>
-    <p>Planning a route, choosing between villages, or want a place featured? Fill in the form — it copies your message ready to paste into our Swiss Peaks Facebook chat, where we reply.</p>
+    <p>Planning a route, choosing between villages, or want a place featured? Fill in the form — it copies your message ready to paste into our Swiss Peaks Facebook chat, where we reply. Or talk to our free voice agent below.</p>
+  </div>
+  <div class="voice-cta">
+    <span class="vic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></span>
+    <div>
+      <h3>Talk to us — free voice support</h3>
+      <p>Prefer to talk? Tap the button, ask out loud — the best time to visit, daily budgets, how to get there — and our voice agent answers on screen and out loud, from the guides on this site. Typing your question works too.</p>
+    </div>
+    <button class="vopen" type="button" data-voice-open><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>Talk to us</button>
   </div>
   <div class="contact">
     <form class="cform" id="contactForm">
@@ -1207,6 +1251,31 @@ footer a{font-weight:700}
   <p class="credits">Photography: Grindelwald, Zermatt, Interlaken &amp; Lake Brienz, Lake Lucerne, Appenzell and Lauterbrunnen via their respective tourism publishers; Hunza Valley via Binamin Tours; Shangrila Lake, Skardu (Aizaz Ansari). Always check sbb.ch for current Swiss train times, and confirm Pakistan flight and road status locally before you travel.</p>
 </div></footer>
 
+<!-- ============================= VOICE SUPPORT AGENT ============================= -->
+<button class="voice-fab" id="voiceFab" type="button" data-voice-open aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>Talk to us</button>
+<div class="voice-panel" id="voicePanel" role="dialog" aria-label="IUH Travel voice support assistant" hidden>
+  <div class="vp-head">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+    <div><strong>IUH Travel Voice Support</strong><small>Ask about destinations, budgets &amp; best times</small></div>
+    <button class="vp-close" id="voiceClose" type="button" aria-label="Close voice support">✕</button>
+  </div>
+  <div class="vmsgs" id="vMsgs" aria-live="polite"></div>
+  <div class="vchips">
+    <button class="vchip" type="button" data-vq="When is the best time to visit Zermatt?">Best time for Zermatt?</button>
+    <button class="vchip" type="button" data-vq="What does a day in Switzerland cost?">Daily budget?</button>
+    <button class="vchip" type="button" data-vq="How do I get to Hunza?">Getting to Hunza</button>
+    <button class="vchip" type="button" data-vq="Is the Swiss Travel Pass worth it?">Swiss Travel Pass?</button>
+    <button class="vchip" type="button" data-vq="What is the 7 day itinerary?">7-day itinerary</button>
+  </div>
+  <form class="vrow" id="vForm">
+    <label for="vInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Type your question</label>
+    <input id="vInput" type="text" placeholder="Type your question…" autocomplete="off"/>
+    <button class="vmic" id="vMic" type="button" aria-label="Speak your question"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
+    <button class="vsend" type="submit">Ask</button>
+  </form>
+  <p class="vnote" id="vNote" role="status"></p>
+</div>
+
 <script>
 /* ---------- ROUTER + PER-VIEW SEO ---------- */
 var SITE = "https://iuhtravel.github.io/";
@@ -1374,6 +1443,271 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
     navigator.clipboard.writeText(text).then(done, fallback);
   } else { fallback(); }
 });
+
+/* ---------- SCROLL REVEAL — images & sections animate in as you scroll ---------- */
+(function(){
+  var sel = ".sec-head, .card, .step, .tier, .quote, .guide, .season-panel, .trainband, .itin, .about .txt, .about > img, .scard, form.cform, .faq details, .voice-cta, .dhero, .chips, .prose > *, .factbox, .pager, .pagehead, .news, .backlink";
+  var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+  els.forEach(function(el, i){ el.classList.add("reveal"); el.style.transitionDelay = ((i % 3) * 70) + "ms"; });
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function(el){ el.classList.add("in"); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px 60px 0px" });
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+/* ---------- VOICE SUPPORT AGENT — 100% free: browser Web Speech API only ---------- */
+(function(){
+  var panel = document.getElementById("voicePanel");
+  var msgs = document.getElementById("vMsgs");
+  var note = document.getElementById("vNote");
+  var input = document.getElementById("vInput");
+  var micBtn = document.getElementById("vMic");
+  var fab = document.getElementById("voiceFab");
+  var greeted = false;
+
+  /* --- Knowledge base: this website's own content only --- */
+  var DEST = {
+    grindelwald: { name: "Grindelwald",
+      over: "Grindelwald is a chalet village at 1,034 metres in the Bernese Oberland, living in the shadow of the Eiger's famous north face. It is the basecamp for First, the Eiger Trail and the ride up to Jungfraujoch, the Top of Europe.",
+      best: "For Grindelwald: June to September is hiking season — all lifts run and the high trails are snow-free from early July. September is our favourite month, with clearer Eiger views and fewer crowds. December to March is ski season.",
+      reach: "Grindelwald is made for the train. From Interlaken Ost, trains run at least every 30 minutes and take about 35 minutes. The Swiss Travel Pass covers the whole journey.",
+      see: "In Grindelwald, don't miss the First Cliff Walk, the mirror lake at Bachalpsee, the Eiger Trail beneath the north face, and Jungfraujoch — the Top of Europe at 3,454 metres.",
+      days: "We suggest 2 to 4 nights in Grindelwald." },
+    zermatt: { name: "Zermatt & the Matterhorn",
+      over: "Zermatt is a car-free village at 1,608 metres staring straight at the Matterhorn, the most recognisable mountain on Earth at 4,478 metres. Its mountain railways climb to the Gornergrat at 3,089 metres and the Matterhorn Glacier Paradise at 3,883 metres.",
+      best: "For Zermatt: September and early October give the best odds of clear Matterhorn views, with golden larches and thin crowds. June and July bring long days and alpine flowers. Late January to March is prime ski season.",
+      reach: "Zermatt is train only — cars stop at Täsch, 5 kilometres before the village. Trains climb from Visp in about 65 minutes, and a shuttle runs from the Täsch car park every 20 minutes. The Swiss Travel Pass covers the route in full.",
+      see: "In Zermatt, ride the Gornergrat railway at sunrise, walk the 5-Seenweg five-lakes trail for Matterhorn reflections, visit the Matterhorn Glacier Paradise at 3,883 metres, and wander the 500-year-old Hinterdorf old village.",
+      days: "Stay at least 2 nights in Zermatt, ideally 3 — the Matterhorn is shy and often hides behind cloud, so extra nights raise your chances of seeing it clear." },
+    interlaken: { name: "Interlaken & the Jungfrau Region",
+      over: "Interlaken sits between Lake Thun and Lake Brienz, and works as the perfect basecamp — Grindelwald is 35 minutes away, Lauterbrunnen 20, and lake steamers leave in both directions.",
+      best: "For Interlaken: May to October is the season — lake boats run their full timetables and both lakes are swimmable from July. June and September balance warm weather with manageable crowds.",
+      reach: "Trains from Bern reach Interlaken in 55 minutes; from Zurich about 2 hours, and from Lucerne the scenic line over the Brünig Pass takes about 1 hour 50. Arrive at Interlaken Ost for Jungfrau-region trains and Lake Brienz boats.",
+      see: "In Interlaken, take the Lake Brienz boat to Iseltwald and the Giessbach Falls, ride the funicular to Harder Kulm for sunset over both lakes, try a tandem paraglide over the town, and cruise Lake Thun to Spiez and Thun's castles.",
+      days: "We suggest 3 to 5 nights in Interlaken if you use it as your base for the Jungfrau region." },
+    lauterbrunnen: { name: "Lauterbrunnen Valley",
+      over: "Lauterbrunnen is the valley of 72 waterfalls — sheer cliffs, hanging glaciers and the car-free cliff villages of Wengen and Mürren. The Staubbach Falls drop 297 metres beside the village church, and the valley inspired Tolkien's Rivendell.",
+      best: "For Lauterbrunnen: late May and June are waterfall season, when snowmelt swells every fall to full thunder. September trades water volume for golden light and quiet paths.",
+      reach: "Trains from Interlaken Ost reach Lauterbrunnen in 20 minutes, roughly every 30 minutes, and the Swiss Travel Pass covers it fully. From the station, the cog railway climbs to Wengen and the cable car soars to Mürren.",
+      see: "In Lauterbrunnen, stand behind the Staubbach Falls in its rock gallery, ride the lift inside the mountain to the Trümmelbach Falls, visit car-free Mürren and the Schilthorn, and walk the Männlichen Panorama Trail from Wengen.",
+      days: "We suggest 1 to 3 nights in the Lauterbrunnen valley — or stay up high in Wengen or Mürren for the views." },
+    lucerne: { name: "Lucerne & its Lake",
+      over: "Lucerne is a medieval old town where the Reuss river spills out of a mountain lake, spanned by the Chapel Bridge from 1333 — the oldest covered wooden bridge in Europe. Mount Pilatus and the Rigi rise straight from the water.",
+      best: "Lucerne is a genuine year-round city. May to October is lake season, with full steamer timetables. December brings Christmas markets, and February's Fasnacht carnival is the city's great party.",
+      reach: "Trains from Zurich take just 45 minutes to Lucerne and run at least twice an hour. The station sits at the edge of the old town, right across from the lake steamer piers — the easiest arrival in Switzerland.",
+      see: "In Lucerne, walk the Chapel Bridge early in the morning, visit the Lion Monument, ride the Pilatus golden round trip — boat, the world's steepest cogwheel railway, then gondola down — and take a paddle steamer on the lake.",
+      days: "Give Lucerne at least 1 full day; 2 to 3 nights if you ride the lake and a mountain like Pilatus or the Rigi." },
+    appenzell: { name: "Appenzell",
+      over: "Appenzell is Switzerland's most traditional corner — rolling emerald hills, painted farmhouses, open-air democracy at the Landsgemeinde, and the famous Appenzeller cheese whose recipe is a guarded secret.",
+      best: "For Appenzell: May to October is the season. Late May and June bring the cattle going up to the alps and meadows full of flowers. September is the sweet spot — and if you can, aim for a village Alpabzug cattle descent in mid to late September.",
+      reach: "The Appenzeller Bahnen narrow-gauge railway winds from St. Gallen to Appenzell village in about 50 minutes — a scenic ride covered by the Swiss Travel Pass. St. Gallen is 1 hour from Zurich by express train.",
+      see: "In Appenzell, wander the painted Hauptgasse, ride the cable car to Ebenalp and the Äscher cliff guesthouse, walk up to the mirror lake Seealpsee, and taste the cheese where it is made at the dairy in Stein.",
+      days: "We suggest 1 to 2 nights in Appenzell — it is the perfect slow-travel stop." },
+    hunza: { name: "Hunza Valley",
+      over: "Hunza Valley, in Gilgit-Baltistan, Pakistan, is apricot orchards and Silk Road forts beneath a wall of 7,000-metre peaks — Rakaposhi fills the southern sky at 7,788 metres, and the Karakoram Highway threads the whole valley.",
+      best: "Hunza has two great seasons. Spring, mid-March to May, opens with cherry and apricot blossom. Autumn, mid-September to early November, is the photographer's season — poplars turn gold and crimson against fresh snow on Rakaposhi, peaking around late October.",
+      reach: "Fly from Islamabad to Gilgit — about 1 hour, though mountain weather cancels flights, so keep buffer days — then it is about 2 hours up the Karakoram Highway to Hunza. Or drive the highway from Islamabad in 15 to 18 hours, breaking the journey overnight.",
+      see: "In Hunza, visit the 700-year-old Baltit Fort above Karimabad, older Altit Fort and its village, take a boat on the unreal blue Attabad Lake, see the Passu Cones and glacier, and drive up to the Khunjerab Pass, the Pakistan–China border at 4,693 metres.",
+      days: "We suggest 3 to 5 nights in Hunza. Combined with Skardu, the northern Pakistan loop deserves 10 to 14 days." },
+    skardu: { name: "Skardu",
+      over: "Skardu is the gateway to K2 and the mountaineering capital of Pakistan — a high, wide valley of mirror lakes, cold-desert dunes and the young Indus river, beneath the Karakoram.",
+      best: "For Skardu: May and June bring green valleys and the lakes at their calmest, and the Deosai Plains open from late June. September and October are connoisseur months — golden poplars, clear views and thin crowds. Winter is severe, with the lakes frozen.",
+      reach: "Fly from Islamabad to Skardu — about 1 hour, weather permitting, so keep buffer days either side. By road, the Skardu road follows the Indus gorge from the Karakoram Highway, roughly 5 to 7 hours from Gilgit.",
+      see: "In Skardu, see Shangrila Lake at dawn, take a boat on Upper Kachura Lake, climb to Skardu Fort for the great panorama, watch sunset on the Katpana cold-desert dunes, and make the day trip to the Deosai Plains and Sheosar Lake.",
+      days: "We suggest 3 to 4 nights in Skardu. Combined with Hunza, allow 10 to 14 days for the full northern Pakistan loop." }
+  };
+
+  function destAnswer(d, q) {
+    if (/best time|when|season|month|weather/.test(q)) return d.best;
+    if (/how (do|can|to)|get|reach|travel|train|flight|fly|drive|road|bus|transport|directions/.test(q)) return d.reach;
+    if (/see|do|visit|attraction|sight|activit|place/.test(q)) return d.see;
+    if (/how many days|how long|nights|stay/.test(q)) return d.days;
+    return d.over + " " + d.days;
+  }
+
+  function answerFor(raw) {
+    var q = " " + raw.toLowerCase().replace(/[^a-z0-9\s]/g, " ") + " ";
+    /* greetings & thanks */
+    if (/^\s*(hi|hello|hey|salam|aoa)\b/.test(raw.toLowerCase()) && raw.trim().length < 26)
+      return "Hello! Ask me about any of our 8 destinations — Grindelwald, Zermatt, Interlaken, Lauterbrunnen, Lucerne, Appenzell, Hunza or Skardu — or about budgets, the Swiss Travel Pass, packing and the best time to visit.";
+    if (q.indexOf("thank") > -1) return "You're very welcome! If anything else comes up — a destination, a budget, the best season — just ask. Safe travels from all of us at IUH Travel.";
+    /* contact & quote */
+    if (q.indexOf("email") > -1 || q.indexOf("contact") > -1 || q.indexOf("phone") > -1)
+      return "You can reach the IUH Travel team by email at iuhtravelbyiuhstudio@gmail.com. You can also use the Customer Support form on this page — it copies your message ready to paste into our Swiss Peaks Facebook chat, where we reply.";
+    if (q.indexOf("quote") > -1 || q.indexOf("book") > -1 || q.indexOf("booking") > -1 || q.indexOf("reserve") > -1)
+      return "For a trip quote, use the Get a Quote button on this page — in the support form, choose the topic 'Trip quote', add your dates, group size and the places you most want to see, and we'll reply with suggestions. One honest note: we are a guide and media project, not a travel agency, so we don't book hotels or trains — you book those directly with SBB and the hotels, and we help you choose the right ones. You can also email us at iuhtravelbyiuhstudio@gmail.com.";
+    /* budget */
+    if (q.indexOf("budget") > -1 || q.indexOf("cost") > -1 || q.indexOf("expensive") > -1 || q.indexOf("price") > -1 || q.indexOf("money") > -1 || q.indexOf("cheap") > -1) {
+      if (q.indexOf("backpack") > -1) return "The Backpacker level is CHF 80 to 110 per person per day: a hostel dorm or campsite, supermarket breakfasts and picnic lunches, one simple hot meal, hiking as the main activity — the trails are free — and a rail pass spread across the whole trip.";
+      if (q.indexOf("comfort") > -1) return "The Comfort level is CHF 200 to 280 per person per day: a good 3-star hotel or family-run guesthouse, one restaurant meal a day, one paid mountain railway a day, and the right pass chosen with our pass guide. It is how most of our readers travel.";
+      if (q.indexOf("splurge") > -1 || q.indexOf("luxury") > -1) return "The Splurge level is CHF 400 and up per person per day: alpine spa hotels in Zermatt or St. Moritz, mountain restaurants and long dinners, private guides, and first-class panoramic trains with the window seat reserved.";
+      return "A day in Switzerland costs, per person: Backpacker, CHF 80 to 110 — hostels, supermarket picnics and free hiking. Comfort, CHF 200 to 280 — a good hotel, one restaurant meal and one mountain railway a day; this is how most readers travel. Splurge, CHF 400 and up — spa hotels, private guides and first-class panoramic trains. The full breakdown is in our Switzerland budget guide.";
+    }
+    /* Swiss Travel Pass */
+    if (q.indexOf("travel pass") > -1 || q.indexOf("half fare") > -1 || q.indexOf("rail pass") > -1 || q.indexOf("swiss pass") > -1)
+      return "Is the Swiss Travel Pass worth it? For most visitors doing three or more long train days, yes — it gives unlimited trains, buses and boats, free entry to over 500 museums, and discounts on most mountain railways. But the Half Fare Card quietly beats it for slow travellers who stay in one valley. Our pass guide on this site does the maths both ways, route by route.";
+    /* packing */
+    if (q.indexOf("pack") > -1 || q.indexOf("wear") > -1 || q.indexOf("clothes") > -1 || q.indexOf("bring") > -1)
+      return "Pack layers, always. Even in July, a 3,000-metre viewpoint can sit near freezing while the valley below is in t-shirts. Bring a merino or synthetic base layer, a fleece or light insulated jacket, a proper waterproof shell, broken-in hiking boots with real grip, sun protection, a warm hat and gloves, and a 1-litre refillable bottle. Our packing guide has the full layering system.";
+    /* itinerary */
+    if (q.indexOf("itinerary") > -1 || q.indexOf("7 day") > -1 || q.indexOf("seven day") > -1 || q.indexOf("plan my trip") > -1 || q.indexOf("route") > -1)
+      return "Our classic 7-day Switzerland loop runs Zurich in, Zurich out, every leg by train: Day 1, Lucerne's old town and Chapel Bridge. Day 2, Mount Pilatus on the golden round trip. Day 3, Interlaken and a Lake Thun boat. Day 4, Lauterbrunnen and the Staubbach Falls. Day 5, Grindelwald — First Cliff Walk and the Eiger Trail. Days 6 and 7, Zermatt and the Gornergrat railway at sunrise. Add 2 days for Appenzell if you can.";
+    /* how many days (general) */
+    if (q.indexOf("how many days") > -1 || q.indexOf("how long") > -1)
+      return "Seven days covers the classic Swiss loop — Lucerne, Interlaken, Lauterbrunnen, Grindelwald and Zermatt, all by train. Hunza and Skardu together deserve 10 to 14 days. Ask me about a single place — for example, 'how many days in Zermatt?' — for the per-destination answer.";
+    /* best time (general) */
+    if (q.indexOf("best time") > -1 || q.indexOf("when should") > -1 || q.indexOf("when to visit") > -1 || q.indexOf("season") > -1) {
+      if (q.indexOf("hunza") > -1) return DEST.hunza.best;
+      if (q.indexOf("skardu") > -1) return DEST.skardu.best;
+      if (q.indexOf("pakistan") > -1) return "For northern Pakistan: spring, mid-March to May, brings blossom in Hunza and green valleys in Skardu; mid-September to late October brings autumn colour and the clearest peak views in both. " + DEST.hunza.best;
+      return "For Switzerland: June to August, everything is open — every cable car, lake steamer and high trail. September and October bring golden larches, emptier villages and the clearest Matterhorn views of the year. December to February is ski season, and spring is waterfall season in Lauterbrunnen. Ask me about one place — for example, 'best time to visit Hunza?' — for the detailed answer.";
+    }
+    /* scenic trains */
+    if (q.indexOf("glacier express") > -1 || q.indexOf("scenic train") > -1 || q.indexOf("bernina") > -1 || q.indexOf("panoramic train") > -1)
+      return "The Glacier Express runs from Zermatt to St. Moritz — eight hours, 291 bridges and 91 tunnels, past the Rhine Gorge and over the Oberalp Pass at 2,033 metres. The Bernina Express, a UNESCO World Heritage railway, is our personal favourite for scenery per hour. A seat reservation is needed on top of any pass for the panoramic trains; our scenic trains guide covers them all.";
+    /* destinations list */
+    if (q.indexOf("destination") > -1 || q.indexOf("places") > -1 || q.indexOf("where") > -1 && q.indexOf("go") > -1)
+      return "We guide 8 destinations: in Switzerland — Grindelwald, Zermatt and the Matterhorn, Interlaken and the Jungfrau region, Lauterbrunnen, Lucerne and Appenzell; and in northern Pakistan — Hunza Valley and Skardu. Ask me about any one of them: its best time to visit, how to get there, or the top things to see.";
+    /* about */
+    if (q.indexOf("who are you") > -1 || q.indexOf("about") > -1 || q.indexOf("iuh") > -1)
+      return "IUH Travel is the website of the IUH Studio family. Every day, our Swiss Peaks page posts wordless postcard Reels of the Swiss Alps, and Pakistan View does the same for Hunza, Skardu and the northern mountains. This site is where the scenery gets its story — a complete guide for every destination we film, with honest budgets and no sponsored rankings.";
+    /* single destinations */
+    if (q.indexOf("grindelwald") > -1 || q.indexOf("jungfraujoch") > -1 || q.indexOf("eiger") > -1) return destAnswer(DEST.grindelwald, q);
+    if (q.indexOf("zermatt") > -1 || q.indexOf("matterhorn") > -1 || q.indexOf("gornergrat") > -1) return destAnswer(DEST.zermatt, q);
+    if (q.indexOf("interlaken") > -1 || q.indexOf("jungfrau") > -1) return destAnswer(DEST.interlaken, q);
+    if (q.indexOf("lauterbrunnen") > -1 || q.indexOf("wengen") > -1 || q.indexOf("murren") > -1 || q.indexOf("schilthorn") > -1 || q.indexOf("waterfall") > -1) return destAnswer(DEST.lauterbrunnen, q);
+    if (q.indexOf("lucerne") > -1 || q.indexOf("luzern") > -1 || q.indexOf("pilatus") > -1) return destAnswer(DEST.lucerne, q);
+    if (q.indexOf("appenzell") > -1) return destAnswer(DEST.appenzell, q);
+    if (q.indexOf("hunza") > -1 || q.indexOf("karimabad") > -1 || q.indexOf("attabad") > -1 || q.indexOf("passu") > -1 || q.indexOf("khunjerab") > -1) return destAnswer(DEST.hunza, q);
+    if (q.indexOf("skardu") > -1 || q.indexOf("deosai") > -1 || q.indexOf("shangrila") > -1 || q.indexOf("kachura") > -1) return destAnswer(DEST.skardu, q);
+    /* fallback */
+    return "I can help with the places and topics covered on this website: the 8 destinations (Grindelwald, Zermatt, Interlaken, Lauterbrunnen, Lucerne, Appenzell, Hunza and Skardu) — their best time to visit, how to get there and top things to see — plus daily budgets, the Swiss Travel Pass, what to pack, how many days you need, and the 7-day itinerary. For anything else, email us at iuhtravelbyiuhstudio@gmail.com and we'll be glad to help.";
+  }
+
+  /* --- Speaking (speechSynthesis) --- */
+  function pickVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    var vs = window.speechSynthesis.getVoices();
+    var en = null, i;
+    for (i = 0; i < vs.length; i++) { if (/^en[-_]/i.test(vs[i].lang)) { en = vs[i]; break; } }
+    for (i = 0; i < vs.length; i++) { if (/google us english/i.test(vs[i].name)) return vs[i]; }
+    for (i = 0; i < vs.length; i++) { if (/en[-_]GB/i.test(vs[i].lang) && /female|zira|aria|natural/i.test(vs[i].name)) return vs[i]; }
+    return en;
+  }
+  if ("speechSynthesis" in window) { window.speechSynthesis.onvoiceschanged = function(){}; }
+  function speak(text) {
+    if (!("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var v = pickVoice();
+      if (v) u.voice = v;
+      u.lang = (v && v.lang) ? v.lang : "en-US";
+      u.rate = 1; u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* written answer still shows */ }
+  }
+
+  /* --- Chat UI --- */
+  function addMsg(text, who) {
+    var d = document.createElement("div");
+    d.className = "vmsg " + who;
+    d.textContent = text;
+    msgs.appendChild(d);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  function respond(raw) {
+    var q = (raw || "").trim();
+    if (!q) return;
+    addMsg(q, "user");
+    var a = answerFor(q);
+    addMsg(a, "bot");
+    speak(a);
+  }
+
+  /* --- Listening (SpeechRecognition) --- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false;
+  if (SR) {
+    rec = new SR();
+    rec.lang = "en-US";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.onresult = function(ev) {
+      var interim = "", finalT = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) finalT += ev.results[i][0].transcript;
+        else interim += ev.results[i][0].transcript;
+      }
+      if (interim) note.textContent = "Listening… " + interim;
+      if (finalT) { stopListening(); respond(finalT); }
+    };
+    rec.onerror = function(ev) {
+      stopListening();
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed")
+        note.textContent = "Microphone access was blocked — you can type your question below instead.";
+      else if (ev.error === "no-speech")
+        note.textContent = "I didn't catch that — tap the mic and try again, or type below.";
+      else
+        note.textContent = "Voice input hit a snag — typing your question below works just as well.";
+    };
+    rec.onend = function() { stopListening(); };
+  } else {
+    micBtn.style.display = "none";
+  }
+  function startListening() {
+    if (!rec) { note.textContent = "This browser can't listen — type your question below and I'll still answer in writing and out loud."; input.focus(); return; }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    try { rec.start(); listening = true; micBtn.classList.add("listening"); micBtn.setAttribute("aria-label", "Listening — tap to stop"); note.textContent = "Listening… speak your question now."; }
+    catch (e) { /* already running */ }
+  }
+  function stopListening() {
+    listening = false;
+    micBtn.classList.remove("listening");
+    micBtn.setAttribute("aria-label", "Speak your question");
+    if (rec) { try { rec.stop(); } catch (e) {} }
+  }
+  micBtn.addEventListener("click", function() { if (listening) stopListening(); else startListening(); });
+
+  /* --- Open / close --- */
+  function openPanel() {
+    panel.hidden = false;
+    fab.style.display = "none";
+    if (!greeted) {
+      greeted = true;
+      var g = "Hello, and welcome to IUH Travel! I'm your free voice support agent. Ask me about our destinations — the best time to visit, how to get there, what things cost — or about budgets, the Swiss Travel Pass and what to pack. Tap the red microphone and speak, or type your question below.";
+      addMsg(g, "bot");
+      speak(g);
+      note.textContent = SR ? "Tap the microphone and speak, or type below." : "This browser can't listen, so type your question below — I'll answer in writing and out loud.";
+    }
+    setTimeout(function() { input.focus(); }, 60);
+  }
+  function closePanel() {
+    panel.hidden = true;
+    fab.style.display = "";
+    stopListening();
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }
+  document.querySelectorAll("[data-voice-open]").forEach(function(b) { b.addEventListener("click", openPanel); });
+  document.getElementById("voiceClose").addEventListener("click", closePanel);
+  document.addEventListener("keydown", function(e) { if (e.key === "Escape" && !panel.hidden) closePanel(); });
+
+  document.getElementById("vForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    var v = input.value;
+    input.value = "";
+    respond(v);
+  });
+  document.querySelectorAll("[data-vq]").forEach(function(b) {
+    b.addEventListener("click", function() { respond(b.getAttribute("data-vq")); });
+  });
+})();
 </script>
 </body>
 </html>
