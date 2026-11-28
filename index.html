@@ -2337,7 +2337,7 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
     function fail() { if (token === clipToken) { stopClip(); speakSynth(synthText, synthLang); } }
     function next() {
       if (token !== clipToken) return;
-      if (i >= files.length) { stopTalking(); return; }
+      if (i >= files.length) { stopTalking(); speechDone(); return; }
       var a = new Audio();
       a.preload = "none";
       var uri = CLIP_DATA[files[i]];
@@ -2431,7 +2431,7 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
           else u.lang = (LANGS[lang] && LANGS[lang].synth) || "en-US";
           u.rate = 1; u.pitch = 1;
           u.onstart = function() { if (!started) { started = true; startTalking("envelope"); } };
-          function fin() { pending--; if (pending <= 0) stopTalking(); }
+          function fin() { pending--; if (pending <= 0) { stopTalking(); speechDone(); } }
           u.onend = fin; u.onerror = fin;
           window.speechSynthesis.speak(u);
         });
@@ -2581,6 +2581,15 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
     b.addEventListener("click", function() { setLang(b.getAttribute("data-lang")); });
   });
 
+  /* --- Call mode: panel open = live call; the mic reopens by itself after Zara finishes speaking --- */
+  var callActive = false, heardFinal = false, restartTimer = null, recLangIdx = 0;
+  var recLangOK = {};
+  var REC_CHAINS = { ur: ["ur-PK", "ur-IN", "hi-IN"] };
+  function speechDone() {
+    if (!callActive || panel.hidden) return;
+    setTimeout(function() { if (callActive && !panel.hidden && !listening) startListening(); }, 350);
+  }
+
   /* --- Listening (SpeechRecognition; follows the chosen language) --- */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, listening = false;
@@ -2595,18 +2604,41 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
         else interim += ev.results[i][0].transcript;
       }
       if (interim) note.textContent = (langPref === "ur" ? "سن رہی ہوں… " : ((miscGet(langPref, "listeningShort") || "Listening…") + " ")) + interim;
-      if (finalT) { stopListening(); respond(finalT); }
+      if (finalT) { heardFinal = true; recLangOK[langPref] = recLangIdx; stopListening(); respond(finalT); }
     };
     rec.onerror = function(ev) {
       stopListening();
-      if (ev.error === "not-allowed" || ev.error === "service-not-allowed")
+      if (ev.error === "language-not-supported") {
+        var ch = REC_CHAINS[langPref];
+        if (ch && recLangIdx < ch.length - 1) {
+          recLangIdx++;
+          recLangOK[langPref] = recLangIdx;
+          setTimeout(function() {
+            if (panel.hidden) return;
+            try { rec.lang = ch[recLangIdx]; heardFinal = false; rec.start(); listening = true; micBtn.classList.add("listening"); micBtn.setAttribute("aria-label", "Listening — tap to stop"); } catch (e) {}
+          }, 250);
+          return;
+        }
+        note.textContent = "Voice input hit a snag — typing your question below works just as well.";
+        return;
+      }
+      if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+        callActive = false;
         note.textContent = "Microphone access was blocked — you can type your question below instead.";
+      }
       else if (ev.error === "no-speech")
         note.textContent = "I didn't catch that — tap the mic and try again, or type below.";
       else
         note.textContent = "Voice input hit a snag — typing your question below works just as well.";
     };
-    rec.onend = function() { stopListening(); };
+    rec.onend = function() {
+      var wasListening = listening;
+      stopListening();
+      if (callActive && !panel.hidden && !heardFinal && wasListening) {
+        if (restartTimer) clearTimeout(restartTimer);
+        restartTimer = setTimeout(function() { if (callActive && !panel.hidden && !listening) startListening(); }, 400);
+      }
+    };
   } else {
     micBtn.style.display = "none";
   }
@@ -2614,7 +2646,11 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
     if (!rec) { note.textContent = "This browser can't listen — type your question below and I'll still answer in writing and out loud."; input.focus(); return; }
     stopClip();
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    rec.lang = (LANGS[langPref] && LANGS[langPref].synth) || "en-US";
+    var chain = REC_CHAINS[langPref] || [(LANGS[langPref] && LANGS[langPref].synth) || "en-US"];
+    recLangIdx = recLangOK[langPref] || 0;
+    if (recLangIdx >= chain.length) recLangIdx = 0;
+    rec.lang = chain[recLangIdx];
+    heardFinal = false;
     try { rec.start(); listening = true; micBtn.classList.add("listening"); micBtn.setAttribute("aria-label", "Listening — tap to stop"); note.textContent = langPref === "ur" ? "سن رہی ہوں… اپنا سوال بولیں۔" : (miscGet(langPref, "listening") || "Listening… speak your question now."); }
     catch (e) { /* already running */ }
   }
@@ -2624,7 +2660,10 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
     micBtn.setAttribute("aria-label", "Speak your question");
     if (rec) { try { rec.stop(); } catch (e) {} }
   }
-  micBtn.addEventListener("click", function() { if (listening) stopListening(); else startListening(); });
+  micBtn.addEventListener("click", function() {
+    if (listening) { callActive = false; stopListening(); note.textContent = (langPref === "ur") ? "\u06a9\u0627\u0644 \u0631\u0648\u06a9 \u062f\u06cc \u06af\u0626\u06cc \u06c1\u06d2 — \u062f\u0648\u0628\u0627\u0631\u06c1 \u0628\u0648\u0644\u0646\u06d2 \u06a9\u06d2 \u0644\u06cc\u06d2 \u0645\u0627\u0626\u06cc\u06a9 \u062f\u0628\u0627\u0626\u06cc\u06ba\u06d4" : "Call paused — tap the mic to talk again."; }
+    else { callActive = true; startListening(); }
+  });
 
   /* --- Open / close: Zara answers the "call" herself and greets first --- */
   function timeGreeting() {
@@ -2657,6 +2696,7 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
   }
   function openPanel() {
     ensureCtx();
+    callActive = true;
     whenVoicesReady(function() {});
     panel.hidden = false;
     fab.style.display = "none";
@@ -2668,11 +2708,13 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
     }
     if (gr.clips && gr.clips.length) playClips(gr.clips, gr.text, "en");
     else { stopClip(); speakSynth(gr.text, langPref); }
-    note.textContent = SR ? "Tap the microphone and speak, or type below." : "This browser can't listen, so type your question below — I'll answer in writing and out loud.";
+    note.textContent = SR ? (langPref === "ur" ? "کال جاری ہے — زارا پہلے سلام کرے گی، پھر آپ بس بولیں۔" : "You're on a call with Zara — she'll say hello first, then just speak.") : "This browser can't listen, so type your question below — I'll answer in writing and out loud.";
     setTimeout(function() { input.focus(); }, 60);
   }
 
   function closePanel() {
+    callActive = false;
+    if (restartTimer) { clearTimeout(restartTimer); restartTimer = null; }
     panel.hidden = true;
     fab.style.display = "";
     stopListening();
