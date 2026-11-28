@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-<meta name="color-scheme" content="light dark"/>
+<meta name="color-scheme" content="light"/>
 <title>IUH Travel — Switzerland &amp; Pakistan Mountain Guides: Grindelwald, Zermatt, Hunza, Skardu</title>
 <meta name="description" content="IUH Travel — complete, honest travel guides to Grindelwald, Zermatt & the Matterhorn, Interlaken, Lauterbrunnen, Lucerne, Appenzell, Hunza Valley and Skardu: best time to visit, how to get there, top things to do and practical tips."/>
 <meta name="keywords" content="Switzerland travel guide, Grindelwald guide, Zermatt Matterhorn, Interlaken, Lauterbrunnen, Lucerne, Appenzell, Swiss Travel Pass, Hunza Valley guide, Skardu Pakistan, Swiss Alps itinerary"/>
@@ -69,74 +69,55 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f7f8f6; --surface:#ffffff; --surface2:#eef2ee; --ink:#0e1712; --muted:#2f4238; --line:#dde4dd;
-  --pine:#14342b; --pine2:#1d4a3a; --red:#d52b1e; --gold:#c79a3b; --chip:#e7ede8;
-  --shadow:0 18px 44px rgba(20,52,43,.14); --radius:18px;
+  color-scheme:light;
+  --bg:#e9f4ea; --surface:#ffffff; --surface2:#d8ecd9; --ink:#17281c; --muted:#43594a; --line:#b7d6bb;
+  --pine:#1d5230; --pine2:#1e6b38; --red:#c2261b; --gold:#9c7a12; --chip:#d8ecd9;
+  --shadow:0 18px 44px rgba(30,50,35,.16); --radius:18px;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#0e1512; --surface:#16211c; --surface2:#1b2a23; --ink:#f4f8f5; --muted:#c9dcd0; --line:#2a3a32; --chip:#22332b; --shadow:0 18px 44px rgba(0,0,0,.45); }
-}
-/* ===== PER-PAGE COLOUR THEMES — same brand/layout, each place in its scenery colour =====
-   Home keeps the brand deep green + gold. Only background / accent variables change per route
-   (set on <body data-theme> by the router). Text, photos, layout and Zara stay identical. */
-body[data-theme="home"]{--bg:#f7f8f6;--surface:#ffffff;--surface2:#eef2ee;--pine:#14342b;--pine2:#1d4a3a;--gold:#c79a3b;--chip:#e7ede8;--line:#dde4dd}
-body[data-theme="grindelwald"]{--bg:#eff7eb;--surface:#fdfffc;--surface2:#e0efdb;--pine:#174d26;--pine2:#227038;--gold:#6aa84f;--chip:#d9ecd2;--line:#c2dcba;--shadow:0 18px 44px rgba(23,77,38,.16)}
-body[data-theme="zermatt"]{--bg:#edf5fb;--surface:#ffffff;--surface2:#dcecf7;--pine:#0f3556;--pine2:#1668a6;--gold:#5aa9d6;--chip:#d4e8f6;--line:#bdd9ed;--shadow:0 18px 44px rgba(15,53,86,.16)}
-body[data-theme="interlaken"]{--bg:#eafaf7;--surface:#ffffff;--surface2:#d6f0ec;--pine:#08443f;--pine2:#0b7a6e;--gold:#12a594;--chip:#c9ede8;--line:#aedfd8;--shadow:0 18px 44px rgba(8,68,63,.16)}
-body[data-theme="hunza"]{--bg:#fdf3e3;--surface:#fffdf7;--surface2:#fbe9c8;--pine:#5f2f0e;--pine2:#9a5a12;--gold:#d98a16;--chip:#fbe3b5;--line:#efd09e;--shadow:0 18px 44px rgba(95,47,14,.16)}
-body[data-theme="skardu"]{--bg:#e9f5f5;--surface:#ffffff;--surface2:#d3eaea;--pine:#063f3f;--pine2:#0a6b6b;--gold:#2a9d8f;--chip:#c7e6e4;--line:#a9d4d1;--shadow:0 18px 44px rgba(6,63,63,.17)}
-body[data-theme="villages"]{--bg:#fdf0ed;--surface:#fffbfa;--surface2:#fbe4de;--pine:#5c1d16;--pine2:#93392a;--gold:#d96f4e;--chip:#f9dcd4;--line:#efc4b9;--shadow:0 18px 44px rgba(92,29,22,.16)}
-@media (prefers-color-scheme: dark){
-  body[data-theme="home"]{--bg:#0e1512;--surface:#16211c;--surface2:#1b2a23;--chip:#22332b;--line:#2a3a32}
-  body[data-theme="grindelwald"]{--bg:#0b1a0e;--surface:#14261a;--surface2:#1a3320;--pine:#1d5c33;--pine2:#5cb87a;--gold:#8bc98a;--chip:#1e3a26;--line:#2a4f33}
-  body[data-theme="zermatt"]{--bg:#0a1622;--surface:#122536;--surface2:#18334a;--pine:#164a73;--pine2:#6cb6e8;--gold:#8ecdf5;--chip:#1b3a52;--line:#274a66}
-  body[data-theme="interlaken"]{--bg:#081c1a;--surface:#0f2a27;--surface2:#143834;--pine:#0d5a52;--pine2:#4ecdc0;--gold:#5ee0d2;--chip:#173f3a;--line:#21544e}
-  body[data-theme="hunza"]{--bg:#1d1206;--surface:#2a1a0c;--surface2:#38220f;--pine:#7a3f12;--pine2:#e8a84a;--gold:#f0b85a;--chip:#3d2712;--line:#553818}
-  body[data-theme="skardu"]{--bg:#061a1a;--surface:#0d2727;--surface2:#123434;--pine:#0a5252;--pine2:#4fc2b8;--gold:#6fd3c7;--chip:#143c3c;--line:#205050}
-  body[data-theme="villages"]{--bg:#1e0d0a;--surface:#2b1612;--surface2:#381e18;--pine:#7c2d20;--pine2:#e88a76;--gold:#efa08a;--chip:#40231d;--line:#5a332a}
-  body[data-theme="zermatt"] a{color:#8ecdf5}
-  body[data-theme="interlaken"] a{color:#7fe8db}
-  body[data-theme="skardu"] a{color:#7fe0d4}
-  body[data-theme="grindelwald"] a{color:#8fd0a0}
-  body[data-theme="hunza"] a{color:#f0c078}
-  body[data-theme="villages"] a{color:#f0a894}
-}
+/* ===== SIX PAGE THEMES — exactly 6 LIGHT pastel colours across the whole site =====
+   Every page's FULL background is a light pastel shade of its own colour (set on <body data-theme>
+   by the router), with DARK text so everything reads clearly, and the gold accent in a deeper
+   shade so it stays visible on the light backgrounds.
+   (1) Light Soft Green = Home (brand) · (2) Light Fresh Green = Grindelwald, Appenzell ·
+   (3) Light Ice Blue = Zermatt / Matterhorn · (4) Light Turquoise = Interlaken, Lucerne, Skardu ·
+   (5) Light Warm Amber / Cream = Hunza · (6) Light Rose = Lauterbrunnen / Swiss Villages.
+   Guides take the colour of their own region. Layout, photos, text and Zara stay identical.
+   --pine keeps a deeper shade of the theme colour, used only for small elements that carry
+   white text (buttons, the voice-panel head, photo overlays) — never for page bands. */
+body[data-theme="home"]{--bg:#e9f4ea;--surface:#ffffff;--surface2:#d8ecd9;--ink:#17281c;--muted:#43594a;--pine:#1d5230;--pine2:#1e6b38;--gold:#9c7a12;--chip:#d8ecd9;--line:#b7d6bb;--shadow:0 18px 44px rgba(30,50,35,.16)}
+body[data-theme="grindelwald"]{--bg:#e4f5e0;--surface:#ffffff;--surface2:#cfecc9;--ink:#152a16;--muted:#40573e;--pine:#256b2e;--pine2:#237a2f;--gold:#9c7a12;--chip:#cfecc9;--line:#a9d69d;--shadow:0 18px 44px rgba(30,50,35,.16)}
+body[data-theme="zermatt"]{--bg:#e3effa;--surface:#ffffff;--surface2:#cfe4f7;--ink:#142635;--muted:#41586b;--pine:#174f7d;--pine2:#14639f;--gold:#9c7a12;--chip:#cfe4f7;--line:#a9cbe9;--shadow:0 18px 44px rgba(30,50,35,.16)}
+body[data-theme="interlaken"]{--bg:#def4f0;--surface:#ffffff;--surface2:#c6ebe5;--ink:#122824;--muted:#3d5a55;--pine:#0d5a50;--pine2:#0b7a6c;--gold:#9c7a12;--chip:#c6ebe5;--line:#9fd6cd;--shadow:0 18px 44px rgba(30,50,35,.16)}
+body[data-theme="hunza"]{--bg:#fbf1da;--surface:#fffdf7;--surface2:#f6e3ba;--ink:#2c2110;--muted:#655434;--pine:#7a4d08;--pine2:#96690a;--gold:#9c7a12;--chip:#f6e3ba;--line:#e7cd93;--shadow:0 18px 44px rgba(30,50,35,.16)}
+body[data-theme="villages"]{--bg:#fbeae5;--surface:#ffffff;--surface2:#f8d8cf;--ink:#2e1a15;--muted:#654a43;--pine:#8f3624;--pine2:#b03f27;--gold:#9c7a12;--chip:#f8d8cf;--line:#efb7a9;--shadow:0 18px 44px rgba(30,50,35,.16)}
+/* The six themes above are light pastels by design, so they apply in both system modes —
+   the page colour itself is the theme, and links take the theme's deep shade (--pine2). */
 /* Themed accents on non-home pages — kicker, card links, chips and hero tints follow the place colour */
-body:not([data-theme="home"]) .kicker{color:var(--pine2)}
-body:not([data-theme="home"]) .openbtn,body:not([data-theme="home"]) .guide .read,body:not([data-theme="home"]) .backlink,body:not([data-theme="home"]) .tier .tlink,body:not([data-theme="home"]) .scard .go{color:var(--pine2)}
-body:not([data-theme="home"]) .chip b{color:var(--pine2)}
-body:not([data-theme="home"]) .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--pine) 42%,transparent),color-mix(in srgb,var(--pine) 18%,transparent) 40%,color-mix(in srgb,var(--pine) 84%,transparent))}
-body:not([data-theme="home"]) .dhero::after{background:linear-gradient(195deg,transparent 35%,color-mix(in srgb,var(--pine) 88%,transparent))}
-body:not([data-theme="home"]) .trainband::after{background:linear-gradient(200deg,transparent 30%,color-mix(in srgb,var(--pine) 86%,transparent))}
+body[data-theme] .kicker{color:var(--pine2)}
+body[data-theme] .openbtn,body[data-theme] .guide .read,body[data-theme] .backlink,body[data-theme] .tier .tlink,body[data-theme] .scard .go{color:var(--pine2)}
+body[data-theme] .chip b{color:var(--pine2)}
+body[data-theme] .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--pine) 42%,transparent),color-mix(in srgb,var(--pine) 18%,transparent) 40%,color-mix(in srgb,var(--pine) 84%,transparent))}
+body[data-theme] .dhero::after{background:linear-gradient(195deg,transparent 35%,color-mix(in srgb,var(--pine) 88%,transparent))}
+body[data-theme] .trainband::after{background:linear-gradient(200deg,transparent 30%,color-mix(in srgb,var(--pine) 86%,transparent))}
 body[data-theme="zermatt"] .dhero .dh .region,body[data-theme="zermatt"] .hero h1 em{color:#cfeaff}
 body[data-theme="grindelwald"] .dhero .dh .region,body[data-theme="grindelwald"] .hero h1 em{color:#d6f2c4}
 body[data-theme="interlaken"] .dhero .dh .region,body[data-theme="interlaken"] .hero h1 em{color:#c2f5ec}
 body[data-theme="hunza"] .dhero .dh .region,body[data-theme="hunza"] .hero h1 em{color:#ffe1a8}
-body[data-theme="skardu"] .dhero .dh .region,body[data-theme="skardu"] .hero h1 em{color:#bdf0e8}
 body[data-theme="villages"] .dhero .dh .region,body[data-theme="villages"] .hero h1 em{color:#ffd9cf}
-body[data-theme="hunza"] .day b,body[data-theme="villages"] .day b,body[data-theme="zermatt"] .day b,body[data-theme="interlaken"] .day b,body[data-theme="skardu"] .day b,body[data-theme="grindelwald"] .day b{color:#fff;opacity:.92}
+body[data-theme="hunza"] .day b,body[data-theme="villages"] .day b,body[data-theme="zermatt"] .day b,body[data-theme="interlaken"] .day b,body[data-theme="grindelwald"] .day b{color:var(--gold)}
 /* Guides index — each guide card carries its own region colour */
-.view[data-view="guides"] .guide[data-gtheme="grindelwald"]{--pine2:#227038;--gold:#6aa84f;background:#eff7eb;border-color:#c2dcba}
-.view[data-view="guides"] .guide[data-gtheme="zermatt"]{--pine2:#1668a6;--gold:#5aa9d6;background:#edf5fb;border-color:#bdd9ed}
-.view[data-view="guides"] .guide[data-gtheme="interlaken"]{--pine2:#0b7a6e;--gold:#12a594;background:#eafaf7;border-color:#aedfd8}
-.view[data-view="guides"] .guide[data-gtheme="hunza"]{--pine2:#9a5a12;--gold:#d98a16;background:#fdf3e3;border-color:#efd09e}
-.view[data-view="guides"] .guide[data-gtheme="skardu"]{--pine2:#0a6b6b;--gold:#2a9d8f;background:#e9f5f5;border-color:#a9d4d1}
-.view[data-view="guides"] .guide[data-gtheme="villages"]{--pine2:#93392a;--gold:#d96f4e;background:#fdf0ed;border-color:#efc4b9}
+.view[data-view="guides"] .guide[data-gtheme="grindelwald"]{--pine2:#237a2f;--gold:#9c7a12;background:#dff2dc;border-color:#a9d69d}
+.view[data-view="guides"] .guide[data-gtheme="zermatt"]{--pine2:#14639f;--gold:#9c7a12;background:#dfeefb;border-color:#a9cbe9}
+.view[data-view="guides"] .guide[data-gtheme="interlaken"]{--pine2:#0b7a6c;--gold:#9c7a12;background:#d9f2ee;border-color:#9fd6cd}
+.view[data-view="guides"] .guide[data-gtheme="hunza"]{--pine2:#96690a;--gold:#9c7a12;background:#fbeed3;border-color:#e7cd93}
+.view[data-view="guides"] .guide[data-gtheme="villages"]{--pine2:#b03f27;--gold:#9c7a12;background:#fbe3dc;border-color:#efb7a9}
 .view[data-view="guides"] .guide[data-gtheme] .read{color:var(--pine2)}
 .view[data-view="guides"] .guide[data-gtheme] .mins{color:var(--pine2)}
-@media (prefers-color-scheme: dark){
-  .view[data-view="guides"] .guide[data-gtheme="grindelwald"]{background:#14261a;border-color:#2a4f33}
-  .view[data-view="guides"] .guide[data-gtheme="zermatt"]{background:#122536;border-color:#274a66}
-  .view[data-view="guides"] .guide[data-gtheme="interlaken"]{background:#0f2a27;border-color:#21544e}
-  .view[data-view="guides"] .guide[data-gtheme="hunza"]{background:#2a1a0c;border-color:#553818}
-  .view[data-view="guides"] .guide[data-gtheme="skardu"]{background:#0d2727;border-color:#205050}
-  .view[data-view="guides"] .guide[data-gtheme="villages"]{background:#2b1612;border-color:#5a332a}
-}
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0}
 img{display:block;max-width:100%;background:var(--surface2)}
-a{color:var(--pine2)} @media(prefers-color-scheme:dark){a{color:#8fd0b2}}
+a{color:var(--pine2)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 button,[role="button"],select,summary,input,textarea{ min-height:2.25rem; }
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
@@ -149,13 +130,13 @@ header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(-
 .cross svg{width:18px;height:18px}
 .brand-logo{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none;background:#000;box-shadow:0 0 0 1px var(--line),0 4px 12px rgba(0,0,0,.22)}
 .brand b{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,4.8vw,2.4rem);letter-spacing:.2px;display:block;line-height:1}
-.brand small{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#a87e14;font-weight:800}@media(prefers-color-scheme:dark){.brand small{color:#d9ab45}}
+.brand small{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#9c7a12;font-weight:800}
 nav.links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 nav.links a{text-decoration:none;color:var(--ink);font-weight:700;font-size:.92rem;padding:9px 13px;border-radius:99px}
 nav.links a:hover{background:var(--chip)}
 nav.links a[aria-current="page"]{background:var(--chip)}
 .navcta{background:var(--pine);color:#fff !important}
-@media(prefers-color-scheme:dark){.navcta{background:var(--gold);color:#1a1405 !important}}
+/* Light theme in both system modes: the Contact button keeps its deep theme colour */
 /* CUSTOMER SUPPORT — red alert, continuous blink/pulse */
 nav.links a.support-alert{background:#e10600;color:#fff !important;font-weight:700;font-size:.92rem;padding:9px 13px;box-shadow:0 0 0 0 rgba(225,6,0,.55);animation:supportBlink 1.15s ease-in-out infinite}
 nav.links a.support-alert:hover{background:#ff1e12}
@@ -196,7 +177,7 @@ section{padding:72px 0 8px}
 .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:24px}
 .fbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;padding:9px 18px;border-radius:99px;cursor:pointer}
 .fbtn[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}
-@media(prefers-color-scheme:dark){.fbtn[aria-pressed="true"]{background:var(--gold);color:#1a1405;border-color:var(--gold)}}
+/* pressed filter keeps the deep theme colour on the light page */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
@@ -208,7 +189,6 @@ section{padding:72px 0 8px}
 .card .bd{padding:20px 20px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
 .card h3{font-size:1.45rem;font-weight:800;color:var(--ink)}
 .card .region{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pine2)}
-@media(prefers-color-scheme:dark){.card .region{color:#9fe0bf}}
 .card p{margin:0;color:var(--muted);font-size:.98rem;font-weight:500;flex:1}
 .openbtn{margin-top:6px;align-self:flex-start;color:var(--red);font-weight:800;text-decoration:none;padding:8px 0;font-size:.95rem}
 .openbtn:hover{text-decoration:underline}
@@ -403,7 +383,7 @@ footer a{font-weight:700}
 .vmsg{max-width:88%;padding:11px 14px;border-radius:14px;font-size:.94rem;line-height:1.5;white-space:pre-line}
 .vmsg.bot{background:var(--surface2);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px}
 .vmsg.user{background:var(--pine);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
-@media(prefers-color-scheme:dark){.vmsg.user{background:var(--gold);color:#1a1405}}
+/* user voice bubbles keep the deep theme colour on the light panel */
 .vchips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px;max-height:118px;overflow-y:auto}
 .vface{width:42px;height:42px;flex:none;border-radius:50%;background:#fdf6e0;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--gold)}
 .vface svg{width:34px;height:34px}
@@ -431,11 +411,11 @@ footer a{font-weight:700}
 .vlang button.on .vdot{background:#1a1405;opacity:1}
 .vlang button[data-lang="ur"],.vlang button[data-lang="ar"]{font-size:1.14rem;letter-spacing:0}
 
-.vmsg.bot a{color:var(--red);font-weight:800}
+.vmsg.bot a{color:var(--gold);font-weight:800}
 .foot-social{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}
 .foot-social a{display:inline-flex;align-items:center;gap:7px;font-weight:700;text-decoration:none}
 .foot-social a:hover{text-decoration:underline}
-.foot-quote{color:var(--red) !important;font-weight:800}
+.foot-quote{color:#b03f27 !important;font-weight:800}
 .foot-ai{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:.9rem}
 .vchip{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:99px;cursor:pointer;min-height:2rem}
 .vrow{display:flex;gap:9px;padding:12px 16px 6px;border-top:1px solid var(--line);align-items:center}
@@ -445,9 +425,70 @@ footer a{font-weight:700}
 @keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(213,43,30,.45)}50%{box-shadow:0 0 0 12px rgba(213,43,30,0)}}
 @media (prefers-reduced-motion: reduce){.vmic.listening{animation:none}}
 .vsend{flex:none;background:var(--pine);color:#fff;border:none;font:inherit;font-weight:800;padding:12px 16px;border-radius:11px;cursor:pointer}
-@media(prefers-color-scheme:dark){.vsend{background:var(--gold);color:#1a1405}}
+/* send button keeps the deep theme colour on the light panel */
 .vnote{margin:0;padding:4px 16px 14px;font-size:.8rem;color:var(--muted);min-height:1.25em}
 @media(max-width:640px){.voice-panel{right:12px;left:12px;width:auto;bottom:12px}.voice-fab{right:12px;bottom:12px}.voice-cta .vopen{margin-left:0}}
+
+/* ===== LIGHT SECTION BANDS — every part of the page has its own unmistakable LIGHT shade =====
+   Every homepage section is a LIGHT pastel band in a clearly different shade, with white /
+   light cards (--surface/--surface2/--line/--chip scoped to the band), dark text, and a 3px
+   top edge in the band's own deeper accent, so sections stay clearly separate without any
+   heavy or harsh colour:
+   Zara = light warm cream · How it works = light mint · Featured = light peach ·
+   Destinations = light turquoise · Best time = light ice blue · Guides = light amber cream ·
+   Pricing/Costs = light gold gradient · Stories = light rose · FAQ = light periwinkle grey ·
+   About = light lime-sage · Contact = light pale cyan · Footer = the page's light tint. */
+section[id]{padding-bottom:64px}
+.zara-showcase{background:#fbf0d0;color:var(--ink);border-bottom:3px solid var(--gold)}
+.zara-txt h2{color:var(--ink)}
+.zara-greet{color:var(--ink)}
+.zara-sub{color:var(--muted)}
+.zara-role{color:var(--gold)}
+section#how-it-works{background:#dcf0dd;--surface:#ffffff;--surface2:#c9e6cc;--line:#a5cfa9;--chip:#c9e6cc;--pine2:#1e6b38;border-top:3px solid #3f9e57;border-bottom:1px solid #b9dabd}
+section#featured{background:#fdeeda;--surface:#ffffff;--surface2:#fbe3c2;--line:#efc491;--chip:#fbe3c2;--pine2:#a05e0c;border-top:3px solid #d98e2b;border-bottom:1px solid #f3d3a8}
+section#destinations{background:#d6efeb;--surface:#ffffff;--surface2:#bfe6df;--line:#8fc9bf;--chip:#bfe6df;--pine2:#0b7a6c;border-top:3px solid #1fae9c;border-bottom:1px solid #a9d8d0}
+section#best-time{background:#dcecfb;--surface:#ffffff;--surface2:#c3dbf6;--line:#97bde8;--chip:#c3dbf6;--pine2:#14639f;border-top:3px solid #3f8fd2;border-bottom:1px solid #b3cfee}
+section#guides-preview{background:#f8ecc8;--surface:#ffffff;--surface2:#f3dfab;--line:#e2c078;--chip:#f3dfab;--pine2:#96690a;border-top:3px solid #d9a527;border-bottom:1px solid #ecd39a}
+section#pricing{background:linear-gradient(180deg,#fdf3d0,#f9e7b8);--surface:#ffffff;--surface2:#f3dfab;--line:#e2c078;--chip:#f3dfab;--pine2:#96690a;border-block:2px solid var(--gold)}
+section#pricing .kicker{color:#8a6d1f}
+section#pricing .sec-head p{color:var(--muted)}
+section#pricing .sec-head a{color:#96690a}
+section#stories{background:#fbe6df;--surface:#ffffff;--surface2:#f7d2c6;--line:#eba893;--chip:#f7d2c6;--pine2:#b03f27;border-top:3px solid #d96a4e;border-bottom:1px solid #f2c4b4}
+section#faq{background:#e8e6f2;--surface:#ffffff;--surface2:#d6d2e8;--line:#b3add2;--chip:#d6d2e8;--pine2:#4a4a86;border-top:3px solid #7a76b8;border-bottom:1px solid #c9c4de}
+section#about{background:#eef3d8;--surface:#ffffff;--surface2:#e0ebc0;--line:#bfcf8d;--chip:#e0ebc0;--pine2:#55701c;border-top:3px solid #84a63c;border-bottom:1px solid #d2dfa9}
+section#contact{background:#d8eff5;--surface:#ffffff;--surface2:#bfe2ec;--line:#8fc3d4;--chip:#bfe2ec;--pine2:#0f6d8a;border-top:3px solid #2f96b4;border-bottom:1px solid #a9d2de}
+section#contact input,section#contact select,section#contact textarea{background:#ffffff}
+footer{margin-top:0;background:var(--surface2);border-top:3px solid var(--gold)}
+/* Zara & voice blocks follow the light theme too — light tinted panels, dark text */
+.voice-cta{background:var(--surface2);color:var(--ink)}
+.voice-cta h3{color:var(--ink)}
+.voice-cta p{color:var(--muted)}
+/* Itinerary block — light panel with white day cards and dark text */
+.itin{background:var(--surface2);color:var(--ink)}
+.itin h3{color:var(--ink)}
+.itin p.sub{color:var(--muted)}
+.day{background:var(--surface);border:1px solid var(--line)}
+.day b{color:var(--gold)}
+.day strong{color:var(--ink)}
+.day span{color:var(--muted)}
+/* Destination & guide pages — the same light, separate identity for their parts:
+   every prose section heading is its own light band in the page colour with a gold edge,
+   the fact box is a light amber-cream block, and the pager cards are white. */
+.view[data-view^="destination/"] .prose h2,.view[data-view^="guide/"] .prose h2{background:var(--surface2);border-left:5px solid var(--gold);border-radius:12px;padding:13px 18px}
+.factbox{background:#fbf0d3;border:1.5px solid var(--gold)}
+.pager a{background:var(--surface);color:var(--ink)}
+.pager a span{color:var(--pine2)}
+/* The daily-budget guide card stands apart from the other guide cards — gold identity */
+.guide.budget-card{background:color-mix(in srgb,var(--gold) 16%, var(--surface));border:1.5px solid var(--gold);box-shadow:0 10px 30px rgba(60,45,10,.18)}
+.guide.budget-card .mins{color:#8a6d1f}
+body[data-theme] .guide.budget-card .read{color:#8a6d1f}
+body .view[data-view="guides"] .guide.budget-card .read,body .view[data-view="guides"] .guide.budget-card .mins{color:#8a6d1f}
+/* IUH Studio link — big, bold, yellow and blinking, on a small DARK chip so the yellow
+   stays clearly readable against the light footer */
+.foot-ai{background:#14231a;color:#e9f3ea;border-radius:14px;padding:16px 20px}
+.foot-ai a.studio-link{color:#ffe81f;font-size:1.5rem;font-weight:800;line-height:1.35;text-decoration:underline;text-underline-offset:3px;animation:studioBlink 1.1s ease-in-out infinite}
+@keyframes studioBlink{0%,100%{opacity:1;text-shadow:0 0 14px rgba(255,232,31,.55)}50%{opacity:.2;text-shadow:none}}
+@media (prefers-reduced-motion: reduce){.foot-ai a.studio-link{animation:none}}
 </style>
 </head>
 <body>
@@ -583,7 +624,7 @@ footer a{font-weight:700}
   <div class="guides">
     <article class="guide" data-gtheme="home"><p class="mins">Trains &amp; passes · 6 min read</p><h3>Swiss Travel Pass — is it worth it?</h3><p>For most visitors doing three or more long train days, yes — but the Half Fare Card quietly beats it for slow travellers. We do the maths both ways, route by route.</p><a class="read" href="#/guide/swiss-travel-pass">Read the full article →</a></article>
     <article class="guide" data-gtheme="grindelwald"><p class="mins">Packing · 5 min read</p><h3>What to pack for the Alps</h3><p>Mountain weather changes by the hour — even in July, a 3,000 m viewpoint can sit near freezing while the valley is in t-shirts. The layering system that actually works.</p><a class="read" href="#/guide/packing-for-the-alps">Read the full article →</a></article>
-    <article class="guide" data-gtheme="home"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Planning around supermarkets and picnic lunches changes the maths completely — here are honest numbers at three levels.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
+    <article class="guide budget-card" data-gtheme="home"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Planning around supermarkets and picnic lunches changes the maths completely — here are honest numbers at three levels.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
     <article class="guide" data-gtheme="zermatt"><p class="mins">Scenic trains · 7 min read</p><h3>Scenic trains of Switzerland: Glacier Express, Bernina &amp; more</h3><p>Eight hours, 291 bridges, 91 tunnels — the Glacier Express is only the start. A complete guide to Switzerland's great panoramic rail journeys and how to book them.</p><a class="read" href="#/guide/scenic-trains">Read the full article →</a></article>
     <article class="guide" data-gtheme="hunza"><p class="mins">Pakistan · 8 min read</p><h3>Hunza &amp; Skardu in one trip: the northern Pakistan loop</h3><p>How to combine Gilgit-Baltistan's two great valleys in 10–14 days — Karakoram Highway up, Skardu road across, with the flight option that saves two full days.</p><a class="read" href="#/guide/hunza-skardu-loop">Read the full article →</a></article>
     <article class="guide" data-gtheme="villages"><p class="mins">Photography · 5 min read</p><h3>Photography etiquette in mountain villages</h3><p>These postcard villages are people's homes. A little respect keeps the welcome warm — and it's the rule we film by on Swiss Peaks and Pakistan View.</p><a class="read" href="#/guide/photo-etiquette">Read the full article →</a></article>
@@ -720,6 +761,10 @@ footer a{font-weight:700}
     <a class="scard" href="https://www.facebook.com/PakistanViewOfficial" target="_blank" rel="noopener">
       <span class="ic" style="background:#0b6e3f"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5H16V4.9c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.5v3h2.3v7h3.7z"/></svg></span>
       <h3>Pakistan View</h3><p>Our sister page: Hunza, Skardu, Swat and the Karakoram — Pakistan's mountains, same postcard style.</p><span class="go">Follow on Facebook →</span>
+    </a>
+    <a class="scard" href="https://www.instagram.com/scottemmausa" target="_blank" rel="noopener">
+      <span class="ic" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="#fff" stroke="none"/></svg></span>
+      <h3>Instagram · Scott Emma</h3><p>Our sister brand on Instagram — Emma's daily Reels and hellos from New York, at @scottemmausa.</p><span class="go">Follow on Instagram →</span>
     </a>
   </div>
 </div></section>
@@ -1182,7 +1227,7 @@ footer a{font-weight:700}
   <section style="padding-top:34px"><div class="guides">
     <article class="guide" data-gtheme="home"><p class="mins">Trains &amp; passes · 6 min read</p><h3>Swiss Travel Pass — is it worth it?</h3><p>For most visitors doing three or more long train days, yes — but the Half Fare Card quietly beats it for slow travellers. We do the maths both ways, route by route, with worked examples for the classic 7-day loop.</p><a class="read" href="#/guide/swiss-travel-pass">Read the full article →</a></article>
     <article class="guide" data-gtheme="zermatt"><p class="mins">Scenic trains · 7 min read</p><h3>Scenic trains of Switzerland: Glacier Express, Bernina &amp; more</h3><p>Eight hours, 291 bridges, 91 tunnels — the Glacier Express is only the start. A complete guide to Switzerland's great panoramic rail journeys, what each one costs on top of a pass, and how to book the right seat.</p><a class="read" href="#/guide/scenic-trains">Read the full article →</a></article>
-    <article class="guide" data-gtheme="home"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Honest daily numbers at backpacker, comfort and splurge levels — and the supermarket, picnic and pass strategies that move you down a level without missing anything.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
+    <article class="guide budget-card" data-gtheme="home"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Honest daily numbers at backpacker, comfort and splurge levels — and the supermarket, picnic and pass strategies that move you down a level without missing anything.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
     <article class="guide" data-gtheme="grindelwald"><p class="mins">Packing · 5 min read</p><h3>What to pack for the Alps</h3><p>Mountain weather changes by the hour — even in July, a 3,000 m viewpoint can sit near freezing while the valley is in t-shirts. The layering system, footwear rules and small items that make the difference.</p><a class="read" href="#/guide/packing-for-the-alps">Read the full article →</a></article>
     <article class="guide" data-gtheme="hunza"><p class="mins">Pakistan · 8 min read</p><h3>Hunza &amp; Skardu in one trip: the northern Pakistan loop</h3><p>How to combine Gilgit-Baltistan's two great valleys in 10–14 days — Karakoram Highway up, Indus gorge across, and the flight option that saves two full days. Day-by-day route, road times and where to sleep.</p><a class="read" href="#/guide/hunza-skardu-loop">Read the full article →</a></article>
     <article class="guide" data-gtheme="villages"><p class="mins">Photography · 5 min read</p><h3>Photography etiquette in mountain villages</h3><p>These postcard villages are people's homes — in the Alps and the Karakoram alike. Asking first, drone rules, golden hours and the other habits that keep the welcome warm, from the team that films them daily.</p><a class="read" href="#/guide/photo-etiquette">Read the full article →</a></article>
@@ -1369,7 +1414,7 @@ footer a{font-weight:700}
     </div>
   </div>
   <p class="credits">Photography: Grindelwald, Zermatt, Interlaken &amp; Lake Brienz, Lake Lucerne, Appenzell and Lauterbrunnen via their respective tourism publishers; Hunza Valley via Binamin Tours; Shangrila Lake, Skardu (Aizaz Ansari). Always check sbb.ch for current Swiss train times, and confirm Pakistan flight and road status locally before you travel.</p>
-  <p class="foot-ai">You can also visit for more of our services regarding AI Solutions: <a href="https://iuh-marketing.netlify.app/#contact" target="_blank" rel="noopener">iuh-marketing.netlify.app</a></p>
+  <p class="foot-ai">You can also visit for more of our services regarding AI Solutions: <a class="studio-link" href="https://iuh-marketing.netlify.app/#contact" target="_blank" rel="noopener">iuh-marketing.netlify.app</a></p>
 </div></footer>
 
 <!-- ============================= VOICE SUPPORT AGENT ============================= -->
@@ -1468,10 +1513,10 @@ var THEMES = {
   "destination/zermatt": "zermatt",
   "destination/interlaken": "interlaken",
   "destination/lauterbrunnen": "villages",
-  "destination/lucerne": "villages",
-  "destination/appenzell": "villages",
+  "destination/lucerne": "interlaken",
+  "destination/appenzell": "grindelwald",
   "destination/hunza": "hunza",
-  "destination/skardu": "skardu",
+  "destination/skardu": "interlaken",
   "guide/swiss-travel-pass": "home",
   "guide/scenic-trains": "zermatt",
   "guide/switzerland-budget": "home",
@@ -1598,7 +1643,10 @@ document.getElementById("newsForm").addEventListener("submit", function(e){
 (function(){
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* Text / block elements on every view: home, destination pages, guide articles, guides list */
-  var blockSel = ".sec-head, .sec-head > *, .hero-in > *, .card, .step, .tier, .quote, .guide, .season-panel, .trainband, .itin, .itin .day, .about .txt, .scard, form.cform, .faq details, .dhero, .dhero .dh > *, .chips, .prose > *, .factbox, .pager, .pager a, .pagehead, .pagehead > *, .news, .backlink, .zara-showcase, .zara-txt > *, .day, .hstat, .crumbs, .filters, .voice-cta, footer .frow > *, section .sec-head, .guides > *, .social > *, .steps > *, .tiers > *, .quotes > *";
+  var blockSel = ".sec-head, .sec-head > *, .card, .step, .tier, .quote, .guide, .season-panel, .trainband, .itin, .itin .day, .about .txt, .scard, form.cform, .faq details, .dhero, .dhero .dh > *, .chips, .prose > *, .factbox, .pager, .pager a, .pagehead, .pagehead > *, .news, .backlink, .zara-showcase, .zara-txt > *, .day, .hstat, .crumbs, .filters, .voice-cta, footer .frow > *, section .sec-head, .guides > *, .social > *, .steps > *, .tiers > *, .quotes > *";
+  /* Hero headline + CTA buttons are NOT reveal-animated: they must be visible and tappable
+     the moment the page opens, at every width (the replay animation could catch them at
+     opacity 0 near the fold on phones). Everything below the hero still blinks in on scroll. */
   /* Picture elements — zoom + fade blink */
   var imgSel = ".card .ph, .card .ph img, .prose figure, .prose figure img, .season-panel > img, .trainband > img, .dhero > img, .about > img, .zara-photo, .zara-photo img, .hero > img.bg";
   var blocks = Array.prototype.slice.call(document.querySelectorAll(blockSel));
