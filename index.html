@@ -76,6 +76,62 @@
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0e1512; --surface:#16211c; --surface2:#1b2a23; --ink:#f4f8f5; --muted:#c9dcd0; --line:#2a3a32; --chip:#22332b; --shadow:0 18px 44px rgba(0,0,0,.45); }
 }
+/* ===== PER-PAGE COLOUR THEMES — same brand/layout, each place in its scenery colour =====
+   Home keeps the brand deep green + gold. Only background / accent variables change per route
+   (set on <body data-theme> by the router). Text, photos, layout and Zara stay identical. */
+body[data-theme="home"]{--bg:#f7f8f6;--surface:#ffffff;--surface2:#eef2ee;--pine:#14342b;--pine2:#1d4a3a;--gold:#c79a3b;--chip:#e7ede8;--line:#dde4dd}
+body[data-theme="grindelwald"]{--bg:#eff7eb;--surface:#fdfffc;--surface2:#e0efdb;--pine:#174d26;--pine2:#227038;--gold:#6aa84f;--chip:#d9ecd2;--line:#c2dcba;--shadow:0 18px 44px rgba(23,77,38,.16)}
+body[data-theme="zermatt"]{--bg:#edf5fb;--surface:#ffffff;--surface2:#dcecf7;--pine:#0f3556;--pine2:#1668a6;--gold:#5aa9d6;--chip:#d4e8f6;--line:#bdd9ed;--shadow:0 18px 44px rgba(15,53,86,.16)}
+body[data-theme="interlaken"]{--bg:#eafaf7;--surface:#ffffff;--surface2:#d6f0ec;--pine:#08443f;--pine2:#0b7a6e;--gold:#12a594;--chip:#c9ede8;--line:#aedfd8;--shadow:0 18px 44px rgba(8,68,63,.16)}
+body[data-theme="hunza"]{--bg:#fdf3e3;--surface:#fffdf7;--surface2:#fbe9c8;--pine:#5f2f0e;--pine2:#9a5a12;--gold:#d98a16;--chip:#fbe3b5;--line:#efd09e;--shadow:0 18px 44px rgba(95,47,14,.16)}
+body[data-theme="skardu"]{--bg:#e9f5f5;--surface:#ffffff;--surface2:#d3eaea;--pine:#063f3f;--pine2:#0a6b6b;--gold:#2a9d8f;--chip:#c7e6e4;--line:#a9d4d1;--shadow:0 18px 44px rgba(6,63,63,.17)}
+body[data-theme="villages"]{--bg:#fdf0ed;--surface:#fffbfa;--surface2:#fbe4de;--pine:#5c1d16;--pine2:#93392a;--gold:#d96f4e;--chip:#f9dcd4;--line:#efc4b9;--shadow:0 18px 44px rgba(92,29,22,.16)}
+@media (prefers-color-scheme: dark){
+  body[data-theme="home"]{--bg:#0e1512;--surface:#16211c;--surface2:#1b2a23;--chip:#22332b;--line:#2a3a32}
+  body[data-theme="grindelwald"]{--bg:#0b1a0e;--surface:#14261a;--surface2:#1a3320;--pine:#1d5c33;--pine2:#5cb87a;--gold:#8bc98a;--chip:#1e3a26;--line:#2a4f33}
+  body[data-theme="zermatt"]{--bg:#0a1622;--surface:#122536;--surface2:#18334a;--pine:#164a73;--pine2:#6cb6e8;--gold:#8ecdf5;--chip:#1b3a52;--line:#274a66}
+  body[data-theme="interlaken"]{--bg:#081c1a;--surface:#0f2a27;--surface2:#143834;--pine:#0d5a52;--pine2:#4ecdc0;--gold:#5ee0d2;--chip:#173f3a;--line:#21544e}
+  body[data-theme="hunza"]{--bg:#1d1206;--surface:#2a1a0c;--surface2:#38220f;--pine:#7a3f12;--pine2:#e8a84a;--gold:#f0b85a;--chip:#3d2712;--line:#553818}
+  body[data-theme="skardu"]{--bg:#061a1a;--surface:#0d2727;--surface2:#123434;--pine:#0a5252;--pine2:#4fc2b8;--gold:#6fd3c7;--chip:#143c3c;--line:#205050}
+  body[data-theme="villages"]{--bg:#1e0d0a;--surface:#2b1612;--surface2:#381e18;--pine:#7c2d20;--pine2:#e88a76;--gold:#efa08a;--chip:#40231d;--line:#5a332a}
+  body[data-theme="zermatt"] a{color:#8ecdf5}
+  body[data-theme="interlaken"] a{color:#7fe8db}
+  body[data-theme="skardu"] a{color:#7fe0d4}
+  body[data-theme="grindelwald"] a{color:#8fd0a0}
+  body[data-theme="hunza"] a{color:#f0c078}
+  body[data-theme="villages"] a{color:#f0a894}
+}
+/* Themed accents on non-home pages — kicker, card links, chips and hero tints follow the place colour */
+body:not([data-theme="home"]) .kicker{color:var(--pine2)}
+body:not([data-theme="home"]) .openbtn,body:not([data-theme="home"]) .guide .read,body:not([data-theme="home"]) .backlink,body:not([data-theme="home"]) .tier .tlink,body:not([data-theme="home"]) .scard .go{color:var(--pine2)}
+body:not([data-theme="home"]) .chip b{color:var(--pine2)}
+body:not([data-theme="home"]) .hero::after{background:linear-gradient(180deg,color-mix(in srgb,var(--pine) 42%,transparent),color-mix(in srgb,var(--pine) 18%,transparent) 40%,color-mix(in srgb,var(--pine) 84%,transparent))}
+body:not([data-theme="home"]) .dhero::after{background:linear-gradient(195deg,transparent 35%,color-mix(in srgb,var(--pine) 88%,transparent))}
+body:not([data-theme="home"]) .trainband::after{background:linear-gradient(200deg,transparent 30%,color-mix(in srgb,var(--pine) 86%,transparent))}
+body[data-theme="zermatt"] .dhero .dh .region,body[data-theme="zermatt"] .hero h1 em{color:#cfeaff}
+body[data-theme="grindelwald"] .dhero .dh .region,body[data-theme="grindelwald"] .hero h1 em{color:#d6f2c4}
+body[data-theme="interlaken"] .dhero .dh .region,body[data-theme="interlaken"] .hero h1 em{color:#c2f5ec}
+body[data-theme="hunza"] .dhero .dh .region,body[data-theme="hunza"] .hero h1 em{color:#ffe1a8}
+body[data-theme="skardu"] .dhero .dh .region,body[data-theme="skardu"] .hero h1 em{color:#bdf0e8}
+body[data-theme="villages"] .dhero .dh .region,body[data-theme="villages"] .hero h1 em{color:#ffd9cf}
+body[data-theme="hunza"] .day b,body[data-theme="villages"] .day b,body[data-theme="zermatt"] .day b,body[data-theme="interlaken"] .day b,body[data-theme="skardu"] .day b,body[data-theme="grindelwald"] .day b{color:#fff;opacity:.92}
+/* Guides index — each guide card carries its own region colour */
+.view[data-view="guides"] .guide[data-gtheme="grindelwald"]{--pine2:#227038;--gold:#6aa84f;background:#eff7eb;border-color:#c2dcba}
+.view[data-view="guides"] .guide[data-gtheme="zermatt"]{--pine2:#1668a6;--gold:#5aa9d6;background:#edf5fb;border-color:#bdd9ed}
+.view[data-view="guides"] .guide[data-gtheme="interlaken"]{--pine2:#0b7a6e;--gold:#12a594;background:#eafaf7;border-color:#aedfd8}
+.view[data-view="guides"] .guide[data-gtheme="hunza"]{--pine2:#9a5a12;--gold:#d98a16;background:#fdf3e3;border-color:#efd09e}
+.view[data-view="guides"] .guide[data-gtheme="skardu"]{--pine2:#0a6b6b;--gold:#2a9d8f;background:#e9f5f5;border-color:#a9d4d1}
+.view[data-view="guides"] .guide[data-gtheme="villages"]{--pine2:#93392a;--gold:#d96f4e;background:#fdf0ed;border-color:#efc4b9}
+.view[data-view="guides"] .guide[data-gtheme] .read{color:var(--pine2)}
+.view[data-view="guides"] .guide[data-gtheme] .mins{color:var(--pine2)}
+@media (prefers-color-scheme: dark){
+  .view[data-view="guides"] .guide[data-gtheme="grindelwald"]{background:#14261a;border-color:#2a4f33}
+  .view[data-view="guides"] .guide[data-gtheme="zermatt"]{background:#122536;border-color:#274a66}
+  .view[data-view="guides"] .guide[data-gtheme="interlaken"]{background:#0f2a27;border-color:#21544e}
+  .view[data-view="guides"] .guide[data-gtheme="hunza"]{background:#2a1a0c;border-color:#553818}
+  .view[data-view="guides"] .guide[data-gtheme="skardu"]{background:#0d2727;border-color:#205050}
+  .view[data-view="guides"] .guide[data-gtheme="villages"]{background:#2b1612;border-color:#5a332a}
+}
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
 h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;line-height:1.12;margin:0}
@@ -525,12 +581,12 @@ footer a{font-weight:700}
     <p>The essentials we repeat in every comment section — passes, packing, budgets, scenic trains and how to plan the north of Pakistan — now written out as complete articles in our <a href="#/guides">Travel Guides section</a>.</p>
   </div>
   <div class="guides">
-    <article class="guide"><p class="mins">Trains &amp; passes · 6 min read</p><h3>Swiss Travel Pass — is it worth it?</h3><p>For most visitors doing three or more long train days, yes — but the Half Fare Card quietly beats it for slow travellers. We do the maths both ways, route by route.</p><a class="read" href="#/guide/swiss-travel-pass">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Packing · 5 min read</p><h3>What to pack for the Alps</h3><p>Mountain weather changes by the hour — even in July, a 3,000 m viewpoint can sit near freezing while the valley is in t-shirts. The layering system that actually works.</p><a class="read" href="#/guide/packing-for-the-alps">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Planning around supermarkets and picnic lunches changes the maths completely — here are honest numbers at three levels.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Scenic trains · 7 min read</p><h3>Scenic trains of Switzerland: Glacier Express, Bernina &amp; more</h3><p>Eight hours, 291 bridges, 91 tunnels — the Glacier Express is only the start. A complete guide to Switzerland's great panoramic rail journeys and how to book them.</p><a class="read" href="#/guide/scenic-trains">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Pakistan · 8 min read</p><h3>Hunza &amp; Skardu in one trip: the northern Pakistan loop</h3><p>How to combine Gilgit-Baltistan's two great valleys in 10–14 days — Karakoram Highway up, Skardu road across, with the flight option that saves two full days.</p><a class="read" href="#/guide/hunza-skardu-loop">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Photography · 5 min read</p><h3>Photography etiquette in mountain villages</h3><p>These postcard villages are people's homes. A little respect keeps the welcome warm — and it's the rule we film by on Swiss Peaks and Pakistan View.</p><a class="read" href="#/guide/photo-etiquette">Read the full article →</a></article>
+    <article class="guide" data-gtheme="home"><p class="mins">Trains &amp; passes · 6 min read</p><h3>Swiss Travel Pass — is it worth it?</h3><p>For most visitors doing three or more long train days, yes — but the Half Fare Card quietly beats it for slow travellers. We do the maths both ways, route by route.</p><a class="read" href="#/guide/swiss-travel-pass">Read the full article →</a></article>
+    <article class="guide" data-gtheme="grindelwald"><p class="mins">Packing · 5 min read</p><h3>What to pack for the Alps</h3><p>Mountain weather changes by the hour — even in July, a 3,000 m viewpoint can sit near freezing while the valley is in t-shirts. The layering system that actually works.</p><a class="read" href="#/guide/packing-for-the-alps">Read the full article →</a></article>
+    <article class="guide" data-gtheme="home"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Planning around supermarkets and picnic lunches changes the maths completely — here are honest numbers at three levels.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
+    <article class="guide" data-gtheme="zermatt"><p class="mins">Scenic trains · 7 min read</p><h3>Scenic trains of Switzerland: Glacier Express, Bernina &amp; more</h3><p>Eight hours, 291 bridges, 91 tunnels — the Glacier Express is only the start. A complete guide to Switzerland's great panoramic rail journeys and how to book them.</p><a class="read" href="#/guide/scenic-trains">Read the full article →</a></article>
+    <article class="guide" data-gtheme="hunza"><p class="mins">Pakistan · 8 min read</p><h3>Hunza &amp; Skardu in one trip: the northern Pakistan loop</h3><p>How to combine Gilgit-Baltistan's two great valleys in 10–14 days — Karakoram Highway up, Skardu road across, with the flight option that saves two full days.</p><a class="read" href="#/guide/hunza-skardu-loop">Read the full article →</a></article>
+    <article class="guide" data-gtheme="villages"><p class="mins">Photography · 5 min read</p><h3>Photography etiquette in mountain villages</h3><p>These postcard villages are people's homes. A little respect keeps the welcome warm — and it's the rule we film by on Swiss Peaks and Pakistan View.</p><a class="read" href="#/guide/photo-etiquette">Read the full article →</a></article>
   </div>
 
   <div class="trainband">
@@ -1124,12 +1180,12 @@ footer a{font-weight:700}
     <p>Complete, practical articles from the IUH Travel team — the pass maths, packing systems, budgets, scenic trains and road loops behind every destination on this site. No fluff, no sponsored rankings: the details we'd give a friend.</p>
   </div>
   <section style="padding-top:34px"><div class="guides">
-    <article class="guide"><p class="mins">Trains &amp; passes · 6 min read</p><h3>Swiss Travel Pass — is it worth it?</h3><p>For most visitors doing three or more long train days, yes — but the Half Fare Card quietly beats it for slow travellers. We do the maths both ways, route by route, with worked examples for the classic 7-day loop.</p><a class="read" href="#/guide/swiss-travel-pass">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Scenic trains · 7 min read</p><h3>Scenic trains of Switzerland: Glacier Express, Bernina &amp; more</h3><p>Eight hours, 291 bridges, 91 tunnels — the Glacier Express is only the start. A complete guide to Switzerland's great panoramic rail journeys, what each one costs on top of a pass, and how to book the right seat.</p><a class="read" href="#/guide/scenic-trains">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Honest daily numbers at backpacker, comfort and splurge levels — and the supermarket, picnic and pass strategies that move you down a level without missing anything.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Packing · 5 min read</p><h3>What to pack for the Alps</h3><p>Mountain weather changes by the hour — even in July, a 3,000 m viewpoint can sit near freezing while the valley is in t-shirts. The layering system, footwear rules and small items that make the difference.</p><a class="read" href="#/guide/packing-for-the-alps">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Pakistan · 8 min read</p><h3>Hunza &amp; Skardu in one trip: the northern Pakistan loop</h3><p>How to combine Gilgit-Baltistan's two great valleys in 10–14 days — Karakoram Highway up, Indus gorge across, and the flight option that saves two full days. Day-by-day route, road times and where to sleep.</p><a class="read" href="#/guide/hunza-skardu-loop">Read the full article →</a></article>
-    <article class="guide"><p class="mins">Photography · 5 min read</p><h3>Photography etiquette in mountain villages</h3><p>These postcard villages are people's homes — in the Alps and the Karakoram alike. Asking first, drone rules, golden hours and the other habits that keep the welcome warm, from the team that films them daily.</p><a class="read" href="#/guide/photo-etiquette">Read the full article →</a></article>
+    <article class="guide" data-gtheme="home"><p class="mins">Trains &amp; passes · 6 min read</p><h3>Swiss Travel Pass — is it worth it?</h3><p>For most visitors doing three or more long train days, yes — but the Half Fare Card quietly beats it for slow travellers. We do the maths both ways, route by route, with worked examples for the classic 7-day loop.</p><a class="read" href="#/guide/swiss-travel-pass">Read the full article →</a></article>
+    <article class="guide" data-gtheme="zermatt"><p class="mins">Scenic trains · 7 min read</p><h3>Scenic trains of Switzerland: Glacier Express, Bernina &amp; more</h3><p>Eight hours, 291 bridges, 91 tunnels — the Glacier Express is only the start. A complete guide to Switzerland's great panoramic rail journeys, what each one costs on top of a pass, and how to book the right seat.</p><a class="read" href="#/guide/scenic-trains">Read the full article →</a></article>
+    <article class="guide" data-gtheme="home"><p class="mins">Money · 6 min read</p><h3>A realistic Switzerland daily budget</h3><p>Switzerland is expensive, but the scenery is free. Honest daily numbers at backpacker, comfort and splurge levels — and the supermarket, picnic and pass strategies that move you down a level without missing anything.</p><a class="read" href="#/guide/switzerland-budget">Read the full article →</a></article>
+    <article class="guide" data-gtheme="grindelwald"><p class="mins">Packing · 5 min read</p><h3>What to pack for the Alps</h3><p>Mountain weather changes by the hour — even in July, a 3,000 m viewpoint can sit near freezing while the valley is in t-shirts. The layering system, footwear rules and small items that make the difference.</p><a class="read" href="#/guide/packing-for-the-alps">Read the full article →</a></article>
+    <article class="guide" data-gtheme="hunza"><p class="mins">Pakistan · 8 min read</p><h3>Hunza &amp; Skardu in one trip: the northern Pakistan loop</h3><p>How to combine Gilgit-Baltistan's two great valleys in 10–14 days — Karakoram Highway up, Indus gorge across, and the flight option that saves two full days. Day-by-day route, road times and where to sleep.</p><a class="read" href="#/guide/hunza-skardu-loop">Read the full article →</a></article>
+    <article class="guide" data-gtheme="villages"><p class="mins">Photography · 5 min read</p><h3>Photography etiquette in mountain villages</h3><p>These postcard villages are people's homes — in the Alps and the Karakoram alike. Asking first, drone rules, golden hours and the other habits that keep the welcome warm, from the team that films them daily.</p><a class="read" href="#/guide/photo-etiquette">Read the full article →</a></article>
   </div></section>
 </div></div>
 
@@ -1405,8 +1461,28 @@ function currentRoute(){
   if (ROUTES[h]) return h;
   return "home";
 }
+var THEMES = {
+  "home": "home",
+  "guides": "home",
+  "destination/grindelwald": "grindelwald",
+  "destination/zermatt": "zermatt",
+  "destination/interlaken": "interlaken",
+  "destination/lauterbrunnen": "villages",
+  "destination/lucerne": "villages",
+  "destination/appenzell": "villages",
+  "destination/hunza": "hunza",
+  "destination/skardu": "skardu",
+  "guide/swiss-travel-pass": "home",
+  "guide/scenic-trains": "zermatt",
+  "guide/switzerland-budget": "home",
+  "guide/packing-for-the-alps": "grindelwald",
+  "guide/hunza-skardu-loop": "hunza",
+  "guide/photo-etiquette": "villages"
+};
 function showView(){
   var route = currentRoute();
+  document.body.setAttribute("data-theme", THEMES[route] || "home");
+  document.body.setAttribute("data-route", route);
   document.querySelectorAll(".view").forEach(function(v){
     v.classList.toggle("active", v.getAttribute("data-view") === route);
   });
